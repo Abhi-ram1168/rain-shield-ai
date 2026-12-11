@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+backend/venv/
+backend/.venv/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Local configuration and data
+.env
+.env.*
+!.env.example
+backend/data/*.db
+backend/data/*.db-*
+backend/data/provider_config.json
+
+# Local tooling
+.vscode/
+.idea/

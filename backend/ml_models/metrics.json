@@ -1,0 +1,55 @@
+{
+  "model_name": "Multi-Horizon Random Forest Regressor & Classifier",
+  "model_type": "RandomForestRegressor / RandomForestClassifier (Ensemble)",
+  "status": "READY",
+  "training_samples": 42090,
+  "features": [
+    "previous_rainfall",
+    "rainfall_intensity",
+    "temperature",
+    "humidity",
+    "wind_speed",
+    "pressure",
+    "cloud_index",
+    "radar_rainfall",
+    "satellite_rainfall",
+    "nwp_forecast",
+    "hour",
+    "day",
+    "latitude",
+    "longitude"
+  ],
+  "training_data": "Open-Meteo ERA5/IFS Historical Monsoon Archive (Hyderabad, Mumbai, Chennai, Guwahati 2023-2024)",
+  "mae": 0.96,
+  "mae_by_horizon": {
+    "1h": 0.32,
+    "3h": 0.89,
+    "6h": 1.67
+  },
+  "rmse": 2.25,
+  "rmse_by_horizon": {
+    "1h": 0.99,
+    "3h": 2.19,
+    "6h": 3.58
+  },
+  "r2_score": 0.45,
+  "f1_score": 0.496,
+  "feature_importances": {
+    "previous_rainfall": 0.1878,
+    "rainfall_intensity": 0.0156,
+    "temperature": 0.046,
+    "humidity": 0.0251,
+    "wind_speed": 0.1235,
+    "pressure": 0.0546,
+    "cloud_index": 0.0091,
+    "radar_rainfall": 0.0241,
+    "satellite_rainfall": 0.3536,
+    "nwp_forecast": 0.0541,
+    "hour": 0.0483,
+    "day": 0.0399,
+    "latitude": 0.011,
+    "longitude": 0.0074
+  },
+  "validation_disclaimer": "Evaluated on 20% held-out historical hourly observations across Hyderabad, Mumbai, Chennai, and Guwahati.",
+  "trained_at": "2026-12-11T17:43:14.680237+00:00"
+}

@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#070D1E] text-slate-100 antialiased selection:bg-cyan-500 selection:text-white;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B132B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E2C4F;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #38BDF8;
+}
+
+/* Leaflet Container Overrides */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #0B132B !important;
+  font-family: inherit;
+}
+
+.osm-dark-tiles {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%);
+}
+
+.leaflet-popup-content-wrapper {
+  background: #111D38 !important;
+  color: #F1F5F9 !important;
+  border: 1px solid #1E2C4F !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6) !important;
+}
+
+.leaflet-popup-tip {
+  background: #111D38 !important;
+}
+
+.leaflet-bar a {
+  background-color: #111D38 !important;
+  color: #94A3B8 !important;
+  border-bottom: 1px solid #1E2C4F !important;
+}
+
+.leaflet-bar a:hover {
+  background-color: #1B2A52 !important;
+  color: #F8FAFC !important;
+}
