@@ -1,7 +1,9 @@
 import os
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from app.database import engine, Base, SessionLocal
 from app.models.models import Location
 from app.api import (
@@ -86,12 +88,37 @@ app.include_router(authority.router, prefix="/api", tags=["Disaster Authority De
 app.include_router(simulation.router, prefix="/api", tags=["Hydrological Stress-Test"])
 
 
-@app.get("/")
-def root():
-    return {
-        "title": "RAIN-SHIELD AI API",
-        "tagline": "Predict the rain. Map the risk. Warn before the flood.",
-        "status": "OPERATIONAL",
-        "mode": "LIVE TELEMETRY",
-        "docs_url": "/docs",
-    }
+frontend_dist = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "frontend",
+    "dist",
+)
+frontend_index = os.path.join(frontend_dist, "index.html")
+
+if os.path.isfile(frontend_index):
+    app.mount(
+        "/assets",
+        StaticFiles(directory=os.path.join(frontend_dist, "assets")),
+        name="frontend-assets",
+    )
+
+    @app.get("/", include_in_schema=False)
+    def frontend_root():
+        return FileResponse(frontend_index)
+
+    @app.get("/{frontend_path:path}", include_in_schema=False)
+    def frontend_route(frontend_path: str):
+        if frontend_path == "api" or frontend_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="Not Found")
+        return FileResponse(frontend_index)
+else:
+
+    @app.get("/")
+    def root():
+        return {
+            "title": "RAIN-SHIELD AI API",
+            "tagline": "Predict the rain. Map the risk. Warn before the flood.",
+            "status": "OPERATIONAL",
+            "mode": "LIVE TELEMETRY",
+            "docs_url": "/docs",
+        }

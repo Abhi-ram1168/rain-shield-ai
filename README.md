@@ -322,6 +322,20 @@ The included `.gitignore` excludes local environments, dependencies, build outpu
 the SQLite database, and saved provider API keys. The generated ML model artifacts
 remain included in the repository and backend image.
 
+## ☁️ Render Deployment
+
+The root `render.yaml` defines a single Docker web service that builds the frontend
+and serves it alongside the FastAPI API. To deploy, connect this GitHub repository
+to Render, choose **New + → Blueprint**, select the repository, and apply the
+`render.yaml` configuration. Render will deploy updates from the `main` branch.
+
+This Blueprint uses Render's free web-service plan for a public demo. The free
+service can spin down while idle, and its filesystem is ephemeral, so SQLite data
+and saved provider settings can be lost on restart or redeploy. The API currently
+has no authentication; do not enter real provider keys or store sensitive or
+important data in this public demo. Use a protected API and persistent storage for
+production.
+
 ---
 
 ## 🎭 Step-by-Step SIH Presentation Flow
